@@ -2354,6 +2354,10 @@ details:not([open])::details-content {
   max-inline-size: 26rem;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* Toast Notification */
 .toast {
   position: fixed;

@@ -1372,143 +1372,316 @@ const ITINERARIES = [
     }
   },
   {
-    id: "washington-dc",
-    title: "Washington, D.C.: Civics, Space & Free Museums",
-    destination: "Washington, D.C.",
-    gygQuery: "Washington, D.C.",
+    id: "boston-cambridge",
+    title: "Boston & Cambridge: Revolution, Whales & Science",
+    destination: "Boston, Massachusetts",
+    gygQuery: "Boston, Massachusetts",
     region: "North America",
     duration: "5 Days",
     daysCount: 5,
     ages: "Ages 6–16",
-    bestSeason: "Mar–May · Sep–Nov",
+    bestSeason: "Apr–Jun · Sep–Oct",
     themes: ["History & Classics", "Science & Nature"],
     costLevel: 1,
     costDisplay: "$",
-    costRange: "$1,350–$2,200",
-    costNote: "Est. for a family of 4 (value boutique stays, Metro passes & free Smithsonian entry, excl. flights).",
+    costRange: "$1,500–$2,400",
+    costNote: "Est. for a family of 4 (value boutique rooms, MBTA passes & free Freedom Trail sites, excl. flights).",
     difficultyLevel: 1,
     difficultyLabel: "Easy",
     difficultyShort: "Easy",
-    difficultyNote: "Flat, walkable neighborhoods connected by clean Metro rail; almost every major museum and monument is 100% free.",
-    image: "images/dc.jpg",
-    imageAlt: "Lincoln Memorial glowing in warm golden-hour sunlight in Washington, D.C.",
-    summary: "America's highest-value classroom: zero-admission Smithsonian halls, NASA moon rocks, live Supreme Court & Capitol civics, and twilight monument walks.",
+    difficultyNote: "Compact, walkable historic core connected by the T subway and harbor ferries—no rental car needed.",
+    image: "images/boston.jpg",
+    imageAlt: "Historic brick brownstones and gaslit streetscape in Boston's Beacon Hill neighborhood",
+    summary: "Walkable U.S. history and coastal science: trace the 2.5-mile red-brick Freedom Trail, board the 1797 USS Constitution, and spot humpbacks in Stellwagen Bank.",
     scores: {
       fun: 4.5,
-      funNote: "Cockpit simulators at Air & Space, giant pandas & cheetah sprints at the National Zoo, and scavenger hunts across the Mall.",
+      funNote: "Boarding a 1797 wooden warship, Swan Boats in the Public Garden, Museum of Science lightning shows, and whale watching.",
       education: 5.0,
-      educationNote: "Unrivaled primary-source civics, natural history, astrophysics, and U.S. constitutional history—all free to enter.",
-      immersion: 3.5,
-      immersionNote: "Walkable residential neighborhoods like Dupont Circle, Eastern Market food stalls, and live congressional hearings.",
-      wonder: 4.5,
-      wonderNote: "Standing beneath the Space Shuttle Discovery, the Hope Diamond, and moonlit marble memorials along the Reflecting Pool."
+      educationNote: "Primary-source American Revolution, maritime engineering, marine biology, and Harvard's Glass Flowers & fossils.",
+      immersion: 4.0,
+      immersionNote: "Brick-lined Beacon Hill, North End Italian bakeries, Quincy Market buskers, and Cambridge college-town bookshops.",
+      wonder: 4.0,
+      wonderNote: "Humpback whales breaching off Cape Ann, the glowing Mapparium globe, and twilight views over the Charles River."
     },
-    curriculum: ["U.S. Civics & Government", "Aerospace & Astronomy", "Natural History", "American Architecture", "Primary Sources"],
-    featuredStay: "Yours Truly DC & Lyle Washington DC",
-    featuredHighlight: "Zero-admission Smithsonian immersion & twilight monument walks",
+    curriculum: ["American Revolution", "Marine Biology", "Engineering & Physics", "U.S. Literature", "Urban History"],
+    featuredStay: "The Revolution Hotel & The Verb Hotel",
+    featuredHighlight: "Free Freedom Trail living history & Stellwagen Bank whale watch",
     hotels: [
       {
-        name: "Yours Truly DC (Vignette Collection)",
-        location: "Dupont Circle / West End, D.C.",
-        cost: "$–$$",
-        image: "images/hotel-yours-truly-dc.jpg",
-        imageAlt: "Warm sunlit lobby lounge and bakery counter at Yours Truly DC",
-        setup: "Connecting Double Queen Rooms + record players in-room",
-        why: "Playful bohemian lobby with fresh-baked Call Your Mother bagels downstairs and a short Metro hop to the National Mall.",
-        perks: "Fora Preferred perks (room upgrade on availability, daily breakfast credit & late checkout)."
-      },
-      {
-        name: "Lyle Washington DC",
-        location: "Dupont Circle, D.C.",
-        cost: "$$",
-        image: "images/hotel-lyle-dc.jpg",
-        imageAlt: "Bright residential-style bedroom with warm wood tones at Lyle Washington DC",
-        setup: "Studio Suites with kitchenettes or connecting Art Deco rooms",
-        why: "Quiet, residential-feeling boutique stay on a leafy Dupont street—ideal for prepping quick picnic lunches to keep food costs low.",
-        perks: "Fora advisor amenity, kitchenettes in select suites, complimentary crib & kids' welcome book."
-      },
-      {
-        name: "Residence Inn Capitol",
-        location: "Capitol Hill / National Mall South",
+        name: "The Revolution Hotel",
+        location: "South End, Boston",
         cost: "$",
-        image: "images/hotel-residence-inn-dc.jpg",
-        imageAlt: "Spacious family suite living area at Residence Inn Capitol",
-        setup: "1-Bedroom & 2-Bedroom Suites with full kitchens",
-        why: "Three blocks from the Air and Space Museum with complimentary hot breakfast—stretching a family's budget dramatically.",
-        perks: "Complimentary daily hot breakfast for the whole family, full kitchen, indoor pool."
+        image: "images/hotel-revolution-boston.jpg",
+        imageAlt: "Bright boutique loft and bunk-friendly guest room at The Revolution Hotel in Boston's South End",
+        setup: "Four-Twin Bunk Rooms & Family Lofts",
+        why: "Designed for smart budgets without sacrificing style—featuring 4-bunk quad rooms, a 65-foot Boston history mural, and Kohi Coffee downstairs.",
+        perks: "Walkable to Back Bay T station, bike-friendly lobby, local innovation art installation."
+      },
+      {
+        name: "The Verb Hotel",
+        location: "Fenway, Boston",
+        cost: "$$",
+        image: "images/hotel-verb-boston.jpg",
+        imageAlt: "Retro courtyard pool and colorful loungers at The Verb Hotel near Fenway Park, Boston",
+        setup: "Double Queen Poolside Rooms + heated outdoor pool",
+        why: "Kids love the year-round heated courtyard pool and in-room vinyl record players—steps from the Museum of Fine Arts and Fenway.",
+        perks: "Fora advisor perks where eligible, heated outdoor pool, walking distance to emerald-necklace parks."
+      },
+      {
+        name: "The Charles Hotel",
+        location: "Harvard Square, Cambridge",
+        cost: "$$$",
+        image: "images/hotel-charles-cambridge.jpg",
+        imageAlt: "Brick courtyard entrance of The Charles Hotel in Harvard Square, Cambridge",
+        setup: "Connecting Classic Rooms steps from Harvard Yard",
+        why: "Leafy Cambridge base right across from the Charles River and Harvard's natural history museums, with weekend farmers' markets outside.",
+        perks: "Fora Preferred perks (daily breakfast credit, room upgrade on availability & welcome amenity)."
       }
     ],
     days: [
       {
         day: 1,
-        title: "Arrival, Dupont Circle & Twilight Monument Walk",
-        stay: "Dupont Circle or Capitol Hill",
+        title: "Beacon Hill, Boston Common & Public Garden",
+        stay: "South End or Fenway, Boston",
         activities: [
-          "Check into your hotel, pick up SmarTrip Metro cards, and stock up on trail snacks at a neighborhood market.",
-          "Dusk picnic on the National Mall followed by a self-guided Twilight Monument Walk: Lincoln Memorial, Vietnam Veterans Memorial, and Martin Luther King Jr. Memorial.",
-          "Spot how light, water reflections, and inscription typography shape each monument's emotional tone."
+          "Pick up a 7-day MBTA CharlieTicket for unlimited T subway & local bus rides.",
+          "Stroll Boston Common (America's oldest public park, 1634) and ride the pedal-powered Swan Boats in the Public Garden.",
+          "Wander Beacon Hill's gas-lit brick lanes and Acorn Street, then grab warm cannoli in the North End."
         ],
-        prompt: "Which memorial felt quietest or most powerful at night, and what single architectural detail made it feel that way?"
+        prompt: "Why did Bostonians preserve the Common as shared grazing land in 1634—and how do public parks shape a city 400 years later?"
       },
       {
         day: 2,
-        title: "Aerospace, Moon Rocks & National Archives",
-        stay: "Dupont Circle or Capitol Hill",
+        title: "The Freedom Trail & USS Constitution",
+        stay: "South End or Fenway, Boston",
         activities: [
-          "Timed-entry morning (free!) at the Smithsonian National Air and Space Museum—Wright Flyer, Apollo 11 command module, and touching real lunar basalt.",
-          "Afternoon stop at the National Archives Rotunda to inspect the original Declaration of Independence, Constitution, and Bill of Rights.",
-          "Evening Taco & Pupusa crawl in Columbia Heights or Adams Morgan for budget-friendly neighborhood flavors."
+          "Follow the 2.5-mile red-brick Freedom Trail past Park Street Church, Old South Meeting House, and Faneuil Hall.",
+          "Tour Paul Revere's 1680 wooden house and climb aboard the 1797 USS Constitution ('Old Ironsides') in Charlestown Navy Yard (free!).",
+          "Take the public MBTA Harbor Ferry back to Long Wharf for sunset views of the skyline."
         ],
-        prompt: "If you had to add one new sentence to the Bill of Rights for kids growing up in the 21st century, what would it protect?"
+        prompt: "How did live-oak hull planks earn USS Constitution the nickname 'Old Ironsides' during the War of 1812?"
       },
       {
         day: 3,
-        title: "Capitol Hill Civics, Library of Congress & Eastern Market",
-        stay: "Dupont Circle or Capitol Hill",
+        title: "Boston Tea Party Ships & Museum of Science",
+        stay: "South End or Fenway, Boston",
         activities: [
-          "Pre-booked U.S. Capitol tour (free via your representative or visitor center) plus a look inside the gilded Great Hall of the Library of Congress.",
-          "Lunch at historic Eastern Market—fresh crabcakes, market produce, and weekend artisan stalls.",
-          "Afternoon at the National Museum of the American Indian (plus its famous Indigenous-sourced Mitsitam Cafe)."
+          "Morning hands-on reenactment at the Boston Tea Party Ships & Museum—toss replica tea chests off a full-scale brig.",
+          "Afternoon across the Charles River dam at the Museum of Science: Van de Graaff indoor lightning theater, engineering design challenges, and space exhibits.",
+          "Dinner picnic along the Charles River Esplanade."
         ],
-        prompt: "Look at Thomas Jefferson's personal book collection in the Library of Congress—what 3 subjects would fill your dream library?"
+        prompt: "Put yourself in a 1773 Boston teenager's shoes: what arguments did Patriots and Loyalists make about taxes and representation?"
       },
       {
         day: 4,
-        title: "Natural History, Dinosaurs & Udvar-Hazy Hangar",
-        stay: "Dupont Circle or Capitol Hill",
+        title: "Stellwagen Bank Whale Watch or Harbor Islands",
+        stay: "South End or Fenway, Boston",
         activities: [
-          "Morning Deep Time hall at the National Museum of Natural History: fossilized T. rex, Burgess Shale marine life, and the Ocean Hall.",
-          "Afternoon Metro + shuttle (or rental car) out to the Steven F. Udvar-Hazy Center near Dulles to see Space Shuttle Discovery and an SR-71 Blackbird up close.",
-          "Sketch one spacecraft's heat-shield tiles or a prehistoric skeleton in your field journal."
+          "Morning high-speed catamaran to Stellwagen Bank National Marine Sanctuary—spot humpback, finback, and minke whales alongside Atlantic white-sided dolphins.",
+          "Naturalists onboard log tail-fluke ID patterns for real marine conservation databases.",
+          "Quiet late afternoon browsing Brattle Book Shop's outdoor $1–$5 sidewalk carts."
         ],
-        prompt: "Compare the Wright brothers' 1903 wood-and-muslin flyer to Space Shuttle Discovery—how did engineers solve heat, weight, and control in just 78 years?"
+        prompt: "Sketch the unique black-and-white pattern on a humpback whale's tail fluke—why do marine biologists call flukes 'whale fingerprints'?"
       },
       {
         day: 5,
-        title: "National Zoo Conservation Morning & Departure",
+        title: "Harvard Museum of Natural History & Departure",
         stay: "Homeward bound",
         activities: [
-          "Free morning entry at the Smithsonian's National Zoo in Rock Creek Park: giant pandas, Andean bears, and the O-Line overhead orangutan walkway.",
-          "Final debrief over lunch in Woodley Park—trade favorite free-museum discoveries before heading to Union Station or the airport."
+          "Morning Red Line ride to Harvard Square: marvel at the 3,000+ hand-blown Blaschka Glass Flowers, Kronosaurus skeleton, and meteorite gallery.",
+          "Walk through Harvard Yard before heading to South Station or Logan Airport."
         ],
-        prompt: "What was the best thing you learned in D.C. that cost $0 to experience?"
+        prompt: "Why did 19th-century botanists commission glass models of plants instead of relying only on pressed dried specimens?"
       }
     ],
     prep: {
       younger: [
-        "If You Were a Kid at the Moon Landing or What Is the Constitution? (Who Was? series).",
-        "National Geographic Kids: Weird But True! Know-It-All: U.S. Presidents.",
-        "Practice reading a Metro color-line map together before arrival."
+        "Make Way for Ducklings by Robert McCloskey (spot the bronze statues in the Public Garden!).",
+        "If You Lived at the Time of the American Revolution by Kay Moore.",
+        "Count how many red-brick Freedom Trail markers you spot between stops."
       ],
       older: [
-        "Hidden Figures (Young Readers' Edition) by Margot Lee Shetterly.",
-        "Crash Course U.S. Government & Politics episodes on checks and balances.",
-        "Reserve free timed passes 30 days ahead for Air & Space, Natural History, and the Library of Congress."
+        "Johnny Tremain by Esther Forbes (classic Revolutionary Boston novel).",
+        "Watch a short video on how 18th-century wooden shipwrights bent oak ribs without power tools.",
+        "Bring a pair of compact binoculars for spotting whale blows on Stellwagen Bank."
       ],
       packing: [
-        "Supportive walking sneakers (expect 5–7 miles/day on marble floors and Mall paths).",
-        "Refillable water bottles and a light daypack—food inside museums is pricey, so pack snacks.",
-        "Compact clip-on sketchbook + colored pencils for monument rubbings and fossil sketches."
+        "Broken-in walking sneakers for brick sidewalks and cobblestones.",
+        "Windproof fleece or jacket—harbor ferries and whale-watch decks are 15°F cooler than downtown.",
+        "Small field notebook for sketching whale flukes, ship rigging, and glass flowers."
+      ]
+    }
+  },
+  {
+    id: "peru-sacred-valley",
+    title: "Peru: Sacred Valley, Incan Stonework & Machu Picchu",
+    destination: "Peru",
+    gygQuery: "Cusco, Peru",
+    region: "Latin America",
+    duration: "8 Days",
+    daysCount: 8,
+    ages: "Ages 7–17",
+    bestSeason: "Apr–Oct",
+    themes: ["History & Classics", "Science & Nature", "Art & Craft"],
+    costLevel: 2,
+    costDisplay: "$$",
+    costRange: "$3,200–$4,800",
+    costNote: "Est. for a family of 4 (boutique casitas, Scenic PeruRail/Inca Rail, guides & park entries, excl. flights).",
+    difficultyLevel: 2,
+    difficultyLabel: "Moderate",
+    difficultyShort: "Moderate",
+    difficultyNote: "Smart altitude pacing—descending straight to the Sacred Valley (9,400 ft) first before Cusco (11,150 ft)—with stone stairways at ruins.",
+    image: "images/peru.jpg",
+    imageAlt: "Ancient Incan stone agricultural terraces stepping up the green Andes at Machu Picchu, Peru",
+    summary: "An unforgettable living-engineering classroom: acclimatize gently among Andean weavers and salt pans before taking the glass-domed train to Machu Picchu.",
+    scores: {
+      fun: 4.5,
+      funNote: "Feeding alpacas, weaving naturally dyed wool, riding the scenic river train to Aguas Calientes, and exploring stone citadels.",
+      education: 5.0,
+      educationNote: "Incan seismic stone-fitting, microclimate terrace farming, hydraulic aqueducts, Quechua weaving math, and cloud-forest ecology.",
+      immersion: 4.5,
+      immersionNote: "Family-run Andean textile co-ops in Chinchero, Maras salt-harvesting families, and vibrant Cusco produce markets.",
+      wonder: 5.0,
+      wonderNote: "Morning clouds parting over Machu Picchu's stone terraces and condor peaks—an unmatched childhood memory."
+    },
+    curriculum: ["Incan Engineering & Physics", "High-Altitude Agriculture", "Andean Textiles & Natural Dyes", "Cloud Forest Ecology", "Spanish & Quechua"],
+    featuredStay: "Sol y Luna & Inkaterra Machu Picchu Pueblo",
+    featuredHighlight: "Natural-dye weaving co-op & dawn entry to Machu Picchu",
+    hotels: [
+      {
+        name: "Sol y Luna (Relais & Châteaux)",
+        location: "Urubamba, Sacred Valley",
+        cost: "$$–$$$",
+        image: "images/hotel-sol-y-luna-peru.jpg",
+        imageAlt: "Warm Andean adobe casita bedroom with hand-painted mural at Sol y Luna in the Sacred Valley",
+        setup: "Adobe Family Casitas in lush hummingbird gardens",
+        why: "Lower-altitude garden sanctuary ideal for gentle acclimatization; proceeds directly fund the Sol y Luna school for local Valley children.",
+        perks: "Fora Preferred perks (daily breakfast, $100 resort credit, room upgrade on availability)."
+      },
+      {
+        name: "El Mercado (Mountain Lodges)",
+        location: "Historic Center, Cusco",
+        cost: "$$",
+        image: "images/hotel-el-mercado-cusco.jpg",
+        imageAlt: "Warmly lit colonial courtyard and balconies at El Mercado boutique hotel in Cusco",
+        setup: "Connecting Courtyard Rooms + outdoor fireplace",
+        why: "Built on the site of a historic Cusco market, three blocks from Plaza de Armas, with warm alpaca throws and comforting quinoa soups.",
+        perks: "Fora advisor perks where eligible, complimentary breakfast buffet, oxygen-enriched room options."
+      },
+      {
+        name: "Inkaterra Machu Picchu Pueblo Hotel",
+        location: "Aguas Calientes (Machu Picchu Base)",
+        cost: "$$$",
+        image: "images/hotel-inkaterra-machu-picchu.jpg",
+        imageAlt: "Whitewashed cloud-forest casita nestled among orchids and ferns at Inkaterra Machu Picchu Pueblo Hotel",
+        setup: "Cloud-Forest Casitas with orchid & spectacled bear trails",
+        why: "Twelve acres of misty cloud-forest gardens right at the base of Machu Picchu, with free guided birding, tea-plantation walks, and spectacled bear rescue.",
+        perks: "Fora Preferred perks (daily breakfast, $100 credit, complimentary naturalist excursion)."
+      }
+    ],
+    days: [
+      {
+        day: 1,
+        title: "Arrive Cusco → Descend Immediately to Sacred Valley",
+        stay: "Urubamba, Sacred Valley (9,420 ft)",
+        activities: [
+          "Land in Cusco and drive straight down into the warmer, lower-altitude Sacred Valley so kids acclimatize comfortably.",
+          "Slow afternoon sipping warm muña (Andean mint) tea in the casita gardens and spotting giant hummingbirds.",
+          "Early dinner and restful night."
+        ],
+        prompt: "Why do mountain travelers feel better sleeping 1,700 feet lower in Urubamba on their first night than staying in Cusco?"
+      },
+      {
+        day: 2,
+        title: "Chinchero Weavers & Awana Kancha Camelids",
+        stay: "Urubamba, Sacred Valley",
+        activities: [
+          "Morning visit to a family-run Quechua weaving cooperative in Chinchero: watch cochineal insects, indigo, and mountain herbs turn raw wool into vibrant yarn.",
+          "Afternoon stop to meet llamas, alpacas, and wild vicuñas and compare the warmth and thickness of their fibers.",
+          "Try spinning a drop-spindle with local weavers."
+        ],
+        prompt: "How can crushing a tiny cactus insect (cochineal) with lemon juice create 5 different shades of red, orange, and purple?"
+      },
+      {
+        day: 3,
+        title: "Moray Agricultural Lab & Maras Salt Pans",
+        stay: "Urubamba, Sacred Valley",
+        activities: [
+          "Explore the concentric stone terraces of Moray—an Incan open-air agricultural laboratory where each ring creates a 15°C microclimate shift.",
+          "Walk beside 3,000 terraced salt ponds at Maras, fed by a single hyper-saline mountain spring used since pre-Incan times.",
+          "Picnic overlooking snow-capped Mount Verónica."
+        ],
+        prompt: "Why did the Incas build circular sunken terraces at Moray instead of flat fields—and how did that help them domesticate crops?"
+      },
+      {
+        day: 4,
+        title: "Ollantaytambo Fortress & Scenic Train to Cloud Forest",
+        stay: "Aguas Calientes (Machu Picchu Pueblo)",
+        activities: [
+          "Climb the massive pink-granite terraces of Ollantaytambo—a living Incan town with original stone water channels still flowing down every street.",
+          "Board the panoramic-window Vistadome/360° train following the roaring Urubamba River down into the lush cloud forest.",
+          "Evening twilight orchid & nature walk at Inkaterra."
+        ],
+        prompt: "Notice how the vegetation changes outside the train window in just 90 minutes—what caused the desert Andes to turn into a misty jungle?"
+      },
+      {
+        day: 5,
+        title: "Machu Picchu Citadel Exploration",
+        stay: "Aguas Calientes or Ollantaytambo",
+        activities: [
+          "Early morning shuttle up the switchbacks to Machu Picchu as mist lifts off Huayna Picchu.",
+          "Guided family circuit through the Temple of the Sun, Intihuatana sundial stone, and terraced granaries—testing how mortarless stone joints lock together against earthquakes.",
+          "Afternoon return by train and transfer toward Cusco."
+        ],
+        prompt: "Look at the trapezoidal doorways and interlocking corner stones at Machu Picchu—why do angled walls survive Andean earthquakes better than vertical boxes?"
+      },
+      {
+        day: 6,
+        title: "Cusco Stonework, Sacsayhuamán & Twelve-Angled Stone",
+        stay: "Historic Center, Cusco (11,150 ft)",
+        activities: [
+          "Morning walk up to Sacsayhuamán's zig-zag megalithic walls (some boulders weigh over 100 tons!) and natural rock slides.",
+          "Scavenger hunt along Hatun Rumiyoc alley to find the famous Twelve-Angled Stone and spot animal silhouettes hidden in the masonry.",
+          "Afternoon chocolate-making workshop at ChocoMuseo using Peruvian Criollo cacao."
+        ],
+        prompt: "If the Incas had no iron chisels or wheeled carts, how do historians think they quarried, hauled, and fitted 100-ton limestone blocks?"
+      },
+      {
+        day: 7,
+        title: "San Pedro Market & Qorikancha Sun Temple",
+        stay: "Historic Center, Cusco",
+        activities: [
+          "Morning market lab at San Pedro Market: count how many colors and shapes of Peruvian potatoes and giant corn kernels you can find.",
+          "Visit Qorikancha (Temple of the Sun), where precision Incan curved masonry sits directly beneath a Spanish colonial convent.",
+          "Farewell Andean dinner with live folk music."
+        ],
+        prompt: "Count how many varieties of potatoes or corn you saw at San Pedro Market—why is the Andes the genetic birthplace of the world's potato?"
+      },
+      {
+        day: 8,
+        title: "Cusco Morning & Flight Home",
+        stay: "Homeward bound",
+        activities: [
+          "Quiet morning packing woven textiles and field journals before flying from Cusco (CUZ) via Lima (LIM) home."
+        ],
+        prompt: "What one Incan engineering idea—water channels, crop terraces, or seismic stone fitting—do you think modern cities should copy today?"
+      }
+    ],
+    prep: {
+      younger: [
+        "Up and Down the Andes by Laurie Krebs (bilingual rhyming journey across Peru).",
+        "National Geographic Kids: Everything Ancient Civilizations (Inca chapters).",
+        "Practice counting to 10 in Spanish and learning 3 Quechua words (Allillanchu = hello, Sulpayki = thank you)."
+      ],
+      older: [
+        "Lost City: The Discovery of Machu Picchu by Ted Lewin or Turn Right at Machu Picchu by Mark Adams.",
+        "Watch a short documentary on quipu knotted-cord record-keeping.",
+        "Book Machu Picchu Circuit 2 (Classic Upper Terrace) tickets 2–3 months ahead!"
+      ],
+      packing: [
+        "Warm packable down jacket + rain shell—Andean mornings start near 40°F before warming to 68°F.",
+        "High-SPF sunscreen, wide-brim hat, and polarized sunglasses (UV is intense at 11,000 ft).",
+        "Electrolyte packets, reusable water bottles, and broken-in hiking sneakers with good lug tread."
       ]
     }
   },
