@@ -2056,6 +2056,17 @@ dialog::backdrop {
   color: var(--ink-muted);
 }
 
+.inquiry-fallback-actions {
+  display: flex;
+  justify-content: center;
+  margin-block-end: 0.9rem;
+}
+
+.form-submit-error {
+  margin-block-start: 0.25rem;
+  text-align: center;
+}
+
 details::details-content {
   interpolate-size: allow-keywords;
   overflow: clip;

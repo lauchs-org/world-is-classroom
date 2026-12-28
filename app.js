@@ -903,8 +903,39 @@
       });
     });
 
-    form?.addEventListener("submit", (e) => {
+    const submitBtn = document.getElementById("inquiry-submit-btn");
+    const submitError = document.getElementById("inquiry-submit-error");
+    const fallbackActions = document.getElementById("inquiry-fallback-actions");
+
+    function buildBriefText(data, chosenTrip) {
+      const lines = [
+        "WORLD IS CLASSROOM — Custom Family Trip Brief",
+        `Advisor: ${typeof ADVISOR_CONTACT !== "undefined" ? ADVISOR_CONTACT.advisorName : "Joyce C.Y. Lau"}`,
+        `Parent Name: ${String(data.get("name") || "").trim()}`,
+        `Reply Email: ${String(data.get("email") || "").trim()}`,
+        `Kids' Ages & Timing: ${String(data.get("ages") || "").trim() || "Flexible"}`,
+        `Budget Tier: ${String(data.get("budget") || "$$")}`,
+        `Starting Itinerary: ${chosenTrip ? chosenTrip.title : "Custom Route"}`,
+        `Learning Focus: ${String(data.get("focus") || "").trim() || "Open"}`,
+        `Notes: ${String(data.get("notes") || "").trim() || "None"}`
+      ];
+      return lines.join("\n");
+    }
+
+    function getInquiryEndpoint() {
+      if (typeof ADVISOR_CONTACT === "undefined") return "";
+      if (ADVISOR_CONTACT.inquiryEndpoint) return ADVISOR_CONTACT.inquiryEndpoint.trim();
+      if (ADVISOR_CONTACT.email) return `https://formsubmit.co/ajax/${encodeURIComponent(ADVISOR_CONTACT.email.trim())}`;
+      return "";
+    }
+
+    form?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (submitError) {
+        submitError.hidden = true;
+        submitError.textContent = "";
+      }
+
       let firstInvalid = null;
       for (const f of fields) {
         const ok = validateField(f);
@@ -917,16 +948,89 @@
 
       const data = new FormData(form);
       const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
       const budget = String(data.get("budget") || "$$");
       const chosenId = String(data.get("itinerary") || "");
       const chosenTrip = ITINERARIES.find((i) => i.id === chosenId);
+      const briefText = buildBriefText(data, chosenTrip);
+      const endpoint = getInquiryEndpoint();
+
+      if (endpoint) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending Request…";
+        }
+        try {
+          const payload = {
+            _subject: `World Is Classroom Inquiry: ${chosenTrip ? chosenTrip.title : "Custom Family Trip"} (${name})`,
+            _replyto: email,
+            _template: "table",
+            name,
+            email,
+            ages: String(data.get("ages") || "").trim(),
+            budget,
+            itinerary: chosenTrip ? chosenTrip.title : "Custom / Surprise Me",
+            focus: String(data.get("focus") || "").trim(),
+            notes: String(data.get("notes") || "").trim()
+          };
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          form.hidden = true;
+          if (fallbackActions) {
+            fallbackActions.hidden = true;
+            fallbackActions.innerHTML = "";
+          }
+          if (success && successMsg) {
+            success.hidden = false;
+            successMsg.textContent = chosenTrip
+              ? `Thanks, ${name}! Your tailored brief for ${chosenTrip.title} (${budget}) has been sent to Joyce C.Y. Lau. Expect a personal reply at ${email} within 1–2 business days.`
+              : `Thanks, ${name}! Your custom family travel brief (${budget}) has been sent to Joyce C.Y. Lau. Expect a personal reply at ${email} within 1–2 business days.`;
+          }
+        } catch (err) {
+          if (submitError) {
+            submitError.textContent = "We couldn't reach the submission service right now. Please try again or copy your brief to send to @world.is.classroom.";
+            submitError.hidden = false;
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Custom Trip Request";
+          }
+        }
+        return;
+      }
+
+      // Direct brief-ready fallback when advisor email/webhook is not yet configured
+      try {
+        localStorage.setItem("wic_last_inquiry", briefText);
+      } catch (_) {}
 
       form.hidden = true;
       if (success && successMsg) {
         success.hidden = false;
         successMsg.textContent = chosenTrip
-          ? `Thanks, ${name}! Your tailored brief for ${chosenTrip.title} (${budget}) is ready for advisor review. In production, connect this form to Formspree, TravelJoy, or Fora's inquiry link.`
-          : `Thanks, ${name}! Your custom family travel brief (${budget}) is ready for advisor review. In production, connect this form to Formspree, TravelJoy, or Fora's inquiry link.`;
+          ? `Thanks, ${name}! Your tailored brief for ${chosenTrip.title} (${budget}) is ready. Copy it below to message @world.is.classroom on Instagram, or add Joyce's advisor email in data.js to enable one-click inbox delivery.`
+          : `Thanks, ${name}! Your custom family travel brief (${budget}) is ready. Copy it below to message @world.is.classroom on Instagram, or add Joyce's advisor email in data.js to enable one-click inbox delivery.`;
+      }
+      if (fallbackActions) {
+        fallbackActions.hidden = false;
+        fallbackActions.innerHTML = `<button type="button" class="btn btn-secondary btn-sm" id="copy-brief-btn">Copy Trip Brief</button>`;
+        const copyBtn = document.getElementById("copy-brief-btn");
+        copyBtn?.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(briefText);
+            showToast("Trip brief copied to clipboard.");
+          } catch (_) {
+            showToast("Brief saved—select and copy your details.");
+          }
+        });
       }
     });
 
@@ -968,9 +1072,17 @@
     const form = document.getElementById("newsletter-form");
     const input = document.getElementById("newsletter-email");
     const msg = document.getElementById("newsletter-msg");
+    const btn = form?.querySelector('button[type="submit"]');
     if (!form || !input || !msg) return;
 
-    form.addEventListener("submit", (e) => {
+    function getNewsletterEndpoint() {
+      if (typeof ADVISOR_CONTACT === "undefined") return "";
+      if (ADVISOR_CONTACT.newsletterEndpoint) return ADVISOR_CONTACT.newsletterEndpoint.trim();
+      if (ADVISOR_CONTACT.email) return `https://formsubmit.co/ajax/${encodeURIComponent(ADVISOR_CONTACT.email.trim())}`;
+      return "";
+    }
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!input.checkValidity()) {
         msg.style.color = "#9A2C22";
@@ -978,8 +1090,48 @@
         input.focus();
         return;
       }
+
+      const subscriberEmail = input.value.trim();
+      const endpoint = getNewsletterEndpoint();
+
+      if (endpoint) {
+        if (btn) btn.disabled = true;
+        msg.style.color = "var(--ink-muted)";
+        msg.textContent = "Subscribing…";
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              _subject: "World Is Classroom — Seasonal Dispatch Signup",
+              email: subscriberEmail,
+              source: "Footer Newsletter"
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          msg.style.color = "var(--score-edu)";
+          msg.textContent = `Subscribed (${subscriberEmail})—welcome to the seasonal dispatch.`;
+          input.value = "";
+        } catch (_) {
+          msg.style.color = "#9A2C22";
+          msg.textContent = "Could not subscribe right now. Please try again shortly.";
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+        return;
+      }
+
+      try {
+        const saved = JSON.parse(localStorage.getItem("wic_newsletter_queue") || "[]");
+        if (!saved.includes(subscriberEmail)) saved.push(subscriberEmail);
+        localStorage.setItem("wic_newsletter_queue", JSON.stringify(saved));
+      } catch (_) {}
+
       msg.style.color = "var(--score-edu)";
-      msg.textContent = "Subscribed (demo mode)—welcome to the seasonal dispatch.";
+      msg.textContent = `Saved ${subscriberEmail} for the seasonal dispatch (add Joyce's email in data.js to route signups to her inbox).`;
       input.value = "";
     });
   }

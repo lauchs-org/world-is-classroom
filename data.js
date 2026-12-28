@@ -6,6 +6,14 @@
    - Difficulty: 1 = Easy, 2 = Moderate, 3 = Adventurous.
    ========================================================================== */
 
+// Set Joyce's email (uses FormSubmit.co automatically) or custom Formspree/webhook URLs:
+const ADVISOR_CONTACT = {
+  advisorName: "Joyce C.Y. Lau",
+  email: "",
+  inquiryEndpoint: "",
+  newsletterEndpoint: ""
+};
+
 const ITINERARIES = [
   {
     id: "kyoto-naoshima",
@@ -1360,6 +1368,451 @@ const ITINERARIES = [
         "Compact packable rain shells, waterproof walking shoes, and light wool layers for breezy Scottish hills.",
         "Soft-sided weekender bags or medium rollers—easy to lift onto UK train luggage racks.",
         "Sketchbook, fountain/gel pen, and a coin pouch for museum donation boxes & market treats."
+      ]
+    }
+  },
+  {
+    id: "washington-dc",
+    title: "Washington, D.C.: Civics, Space & Free Museums",
+    destination: "Washington, D.C.",
+    gygQuery: "Washington, D.C.",
+    region: "North America",
+    duration: "5 Days",
+    daysCount: 5,
+    ages: "Ages 6–16",
+    bestSeason: "Mar–May · Sep–Nov",
+    themes: ["History & Classics", "Science & Nature"],
+    costLevel: 1,
+    costDisplay: "$",
+    costRange: "$1,350–$2,200",
+    costNote: "Est. for a family of 4 (value boutique stays, Metro passes & free Smithsonian entry, excl. flights).",
+    difficultyLevel: 1,
+    difficultyLabel: "Easy",
+    difficultyShort: "Easy",
+    difficultyNote: "Flat, walkable neighborhoods connected by clean Metro rail; almost every major museum and monument is 100% free.",
+    image: "images/dc.jpg",
+    imageAlt: "Lincoln Memorial glowing in warm golden-hour sunlight in Washington, D.C.",
+    summary: "America's highest-value classroom: zero-admission Smithsonian halls, NASA moon rocks, live Supreme Court & Capitol civics, and twilight monument walks.",
+    scores: {
+      fun: 4.5,
+      funNote: "Cockpit simulators at Air & Space, giant pandas & cheetah sprints at the National Zoo, and scavenger hunts across the Mall.",
+      education: 5.0,
+      educationNote: "Unrivaled primary-source civics, natural history, astrophysics, and U.S. constitutional history—all free to enter.",
+      immersion: 3.5,
+      immersionNote: "Walkable residential neighborhoods like Dupont Circle, Eastern Market food stalls, and live congressional hearings.",
+      wonder: 4.5,
+      wonderNote: "Standing beneath the Space Shuttle Discovery, the Hope Diamond, and moonlit marble memorials along the Reflecting Pool."
+    },
+    curriculum: ["U.S. Civics & Government", "Aerospace & Astronomy", "Natural History", "American Architecture", "Primary Sources"],
+    featuredStay: "Yours Truly DC & Lyle Washington DC",
+    featuredHighlight: "Zero-admission Smithsonian immersion & twilight monument walks",
+    hotels: [
+      {
+        name: "Yours Truly DC (Vignette Collection)",
+        location: "Dupont Circle / West End, D.C.",
+        cost: "$–$$",
+        image: "images/hotel-yours-truly-dc.jpg",
+        imageAlt: "Warm sunlit lobby lounge and bakery counter at Yours Truly DC",
+        setup: "Connecting Double Queen Rooms + record players in-room",
+        why: "Playful bohemian lobby with fresh-baked Call Your Mother bagels downstairs and a short Metro hop to the National Mall.",
+        perks: "Fora Preferred perks (room upgrade on availability, daily breakfast credit & late checkout)."
+      },
+      {
+        name: "Lyle Washington DC",
+        location: "Dupont Circle, D.C.",
+        cost: "$$",
+        image: "images/hotel-lyle-dc.jpg",
+        imageAlt: "Bright residential-style bedroom with warm wood tones at Lyle Washington DC",
+        setup: "Studio Suites with kitchenettes or connecting Art Deco rooms",
+        why: "Quiet, residential-feeling boutique stay on a leafy Dupont street—ideal for prepping quick picnic lunches to keep food costs low.",
+        perks: "Fora advisor amenity, kitchenettes in select suites, complimentary crib & kids' welcome book."
+      },
+      {
+        name: "Residence Inn Capitol",
+        location: "Capitol Hill / National Mall South",
+        cost: "$",
+        image: "images/hotel-residence-inn-dc.jpg",
+        imageAlt: "Spacious family suite living area at Residence Inn Capitol",
+        setup: "1-Bedroom & 2-Bedroom Suites with full kitchens",
+        why: "Three blocks from the Air and Space Museum with complimentary hot breakfast—stretching a family's budget dramatically.",
+        perks: "Complimentary daily hot breakfast for the whole family, full kitchen, indoor pool."
+      }
+    ],
+    days: [
+      {
+        day: 1,
+        title: "Arrival, Dupont Circle & Twilight Monument Walk",
+        stay: "Dupont Circle or Capitol Hill",
+        activities: [
+          "Check into your hotel, pick up SmarTrip Metro cards, and stock up on trail snacks at a neighborhood market.",
+          "Dusk picnic on the National Mall followed by a self-guided Twilight Monument Walk: Lincoln Memorial, Vietnam Veterans Memorial, and Martin Luther King Jr. Memorial.",
+          "Spot how light, water reflections, and inscription typography shape each monument's emotional tone."
+        ],
+        prompt: "Which memorial felt quietest or most powerful at night, and what single architectural detail made it feel that way?"
+      },
+      {
+        day: 2,
+        title: "Aerospace, Moon Rocks & National Archives",
+        stay: "Dupont Circle or Capitol Hill",
+        activities: [
+          "Timed-entry morning (free!) at the Smithsonian National Air and Space Museum—Wright Flyer, Apollo 11 command module, and touching real lunar basalt.",
+          "Afternoon stop at the National Archives Rotunda to inspect the original Declaration of Independence, Constitution, and Bill of Rights.",
+          "Evening Taco & Pupusa crawl in Columbia Heights or Adams Morgan for budget-friendly neighborhood flavors."
+        ],
+        prompt: "If you had to add one new sentence to the Bill of Rights for kids growing up in the 21st century, what would it protect?"
+      },
+      {
+        day: 3,
+        title: "Capitol Hill Civics, Library of Congress & Eastern Market",
+        stay: "Dupont Circle or Capitol Hill",
+        activities: [
+          "Pre-booked U.S. Capitol tour (free via your representative or visitor center) plus a look inside the gilded Great Hall of the Library of Congress.",
+          "Lunch at historic Eastern Market—fresh crabcakes, market produce, and weekend artisan stalls.",
+          "Afternoon at the National Museum of the American Indian (plus its famous Indigenous-sourced Mitsitam Cafe)."
+        ],
+        prompt: "Look at Thomas Jefferson's personal book collection in the Library of Congress—what 3 subjects would fill your dream library?"
+      },
+      {
+        day: 4,
+        title: "Natural History, Dinosaurs & Udvar-Hazy Hangar",
+        stay: "Dupont Circle or Capitol Hill",
+        activities: [
+          "Morning Deep Time hall at the National Museum of Natural History: fossilized T. rex, Burgess Shale marine life, and the Ocean Hall.",
+          "Afternoon Metro + shuttle (or rental car) out to the Steven F. Udvar-Hazy Center near Dulles to see Space Shuttle Discovery and an SR-71 Blackbird up close.",
+          "Sketch one spacecraft's heat-shield tiles or a prehistoric skeleton in your field journal."
+        ],
+        prompt: "Compare the Wright brothers' 1903 wood-and-muslin flyer to Space Shuttle Discovery—how did engineers solve heat, weight, and control in just 78 years?"
+      },
+      {
+        day: 5,
+        title: "National Zoo Conservation Morning & Departure",
+        stay: "Homeward bound",
+        activities: [
+          "Free morning entry at the Smithsonian's National Zoo in Rock Creek Park: giant pandas, Andean bears, and the O-Line overhead orangutan walkway.",
+          "Final debrief over lunch in Woodley Park—trade favorite free-museum discoveries before heading to Union Station or the airport."
+        ],
+        prompt: "What was the best thing you learned in D.C. that cost $0 to experience?"
+      }
+    ],
+    prep: {
+      younger: [
+        "If You Were a Kid at the Moon Landing or What Is the Constitution? (Who Was? series).",
+        "National Geographic Kids: Weird But True! Know-It-All: U.S. Presidents.",
+        "Practice reading a Metro color-line map together before arrival."
+      ],
+      older: [
+        "Hidden Figures (Young Readers' Edition) by Margot Lee Shetterly.",
+        "Crash Course U.S. Government & Politics episodes on checks and balances.",
+        "Reserve free timed passes 30 days ahead for Air & Space, Natural History, and the Library of Congress."
+      ],
+      packing: [
+        "Supportive walking sneakers (expect 5–7 miles/day on marble floors and Mall paths).",
+        "Refillable water bottles and a light daypack—food inside museums is pricey, so pack snacks.",
+        "Compact clip-on sketchbook + colored pencils for monument rubbings and fossil sketches."
+      ]
+    }
+  },
+  {
+    id: "olympic-seattle",
+    title: "Seattle & Olympic Peninsula: Tidepools & Rainforest",
+    destination: "Washington State, USA",
+    gygQuery: "Seattle, Washington",
+    region: "North America",
+    duration: "6 Days",
+    daysCount: 6,
+    ages: "Ages 5–16",
+    bestSeason: "Jun–Sep",
+    themes: ["Science & Nature", "Culinary & Markets"],
+    costLevel: 1,
+    costDisplay: "$",
+    costRange: "$1,600–$2,500",
+    costNote: "Est. for a family of 4 (National Park lodges, ferry crossings & market picnics, excl. flights).",
+    difficultyLevel: 1,
+    difficultyLabel: "Easy",
+    difficultyShort: "Easy",
+    difficultyNote: "Short Washington State Ferry crossing and scenic coastal drives; flat boardwalk trails through rainforests and beaches.",
+    image: "images/olympic.jpg",
+    imageAlt: "Misty sea stacks and coastal evergreens at Ruby Beach in Olympic National Park, Washington",
+    summary: "Three distinct ecosystems in one low-cost loop: Puget Sound ferries, old-growth temperate rainforests, and Pacific tidepools teeming with sea stars.",
+    scores: {
+      fun: 4.5,
+      funNote: "Crossing Puget Sound on a car ferry, flying fish at Pike Place, and hunting purple sea stars in low-tide pools.",
+      education: 4.5,
+      educationNote: "Temperate rainforest ecology, intertidal marine biology, glacial lake formation, and Coast Salish cedar heritage.",
+      immersion: 3.5,
+      immersionNote: "Small coastal timber towns, local berry farms, and historic National Park lodges built in the 1910s.",
+      wonder: 5.0,
+      wonderNote: "Emerald moss curtains in the Hoh Rain Forest, mirror-still Lake Crescent, and sea stacks rising out of Pacific mist."
+    },
+    curriculum: ["Marine Tidepool Biology", "Temperate Rainforest Ecology", "Glaciology", "Coast Salish Heritage", "Maritime Geography"],
+    featuredStay: "Lake Crescent Lodge & The State Hotel",
+    featuredHighlight: "Low-tide sea star biology & Hoh Rain Forest nurse logs",
+    hotels: [
+      {
+        name: "The State Hotel",
+        location: "Pike Place, Seattle",
+        cost: "$$",
+        image: "images/hotel-state-seattle.jpg",
+        imageAlt: "Warm brick-and-timber dining lounge at The State Hotel near Pike Place Market, Seattle",
+        setup: "Adjoining Queen Rooms steps from Pike Place Market",
+        why: "Unbeatable walkable launchpad right across from Pike Place Market and the ferry terminal—zero rideshares needed on Day 1.",
+        perks: "Fora advisor perks where eligible, welcome local treats, rooftop views over Elliott Bay."
+      },
+      {
+        name: "Lake Crescent Lodge",
+        location: "Olympic National Park, WA",
+        cost: "$–$$",
+        image: "images/hotel-lake-crescent.jpg",
+        imageAlt: "Historic white-shingled Lake Crescent Lodge beside glacier-carved waters and evergreens",
+        setup: "Historic Lodge Rooms & Marymere Cottages",
+        why: "Built in 1915 right on a glacier-carved lake; kids can paddle canoes at dawn and walk straight onto the Marymere Falls trail.",
+        perks: "Lakeside porch fireplaces, on-site kayak & canoe rentals, direct National Park trailhead access."
+      },
+      {
+        name: "Kalaloch Lodge",
+        location: "Pacific Coast, Olympic National Park",
+        cost: "$",
+        image: "images/hotel-kalaloch.jpg",
+        imageAlt: "Driftwood-lined Pacific beach walk below Kalaloch Lodge on the Olympic Coast",
+        setup: "Bluff Cabins with kitchenettes (sleep 4–6)",
+        why: "Rustic oceanfront cabins with kitchens so families can cook simple dinners while watching gray whales and bald eagles offshore.",
+        perks: "Full cabin kitchenettes, direct beach stair access, complimentary Junior Ranger activity packets."
+      }
+    ],
+    days: [
+      {
+        day: 1,
+        title: "Pike Place Market Tasting & Elliott Bay Ferry",
+        stay: "Seattle",
+        activities: [
+          "Morning Market Classroom at Pike Place: watch fishmongers toss salmon, sample Beecher's fresh cheese curds, and buy local berries for the road.",
+          "Afternoon walk down to the Seattle Aquarium on Pier 59 to preview Puget Sound octopus, sea otters, and kelp forests.",
+          "Sunset stroll through Olympic Sculpture Park along the waterfront."
+        ],
+        prompt: "Look at the labels in Pike Place Market—how many different Washington valleys, islands, and rivers grew today's lunch?"
+      },
+      {
+        day: 2,
+        title: "Puget Sound Ferry to Bainbridge & Hurricane Ridge",
+        stay: "Lake Crescent Lodge",
+        activities: [
+          "Board the morning Washington State Ferry from downtown Seattle to Bainbridge Island—spot harbor seals and Mount Rainier from the upper deck.",
+          "Drive west across the Hood Canal bridge to Hurricane Ridge Visitor Center for alpine meadow views of the Olympic peaks.",
+          "Late afternoon check-in at Lake Crescent Lodge for stone-skipping and dusk canoeing."
+        ],
+        prompt: "Why does the mountain ridge stay snowy and open while Lake Crescent just 20 miles away is ringed by dense forest?"
+      },
+      {
+        day: 3,
+        title: "Marymere Falls & Sol Duc Hot Springs",
+        stay: "Lake Crescent Lodge",
+        activities: [
+          "Morning hike through old-growth Douglas fir and cedar trees to 90-foot Marymere Falls—spot nurse logs sprouting rows of baby hemlocks.",
+          "Afternoon dip in the mineral pools at Sol Duc Hot Springs followed by an easy walk to Sol Duc Falls.",
+          "Check off Junior Ranger ecology badges back at the lodge fireplace."
+        ],
+        prompt: "Find one giant fallen 'nurse log'—count how many young trees are growing directly out of its mossy bark!"
+      },
+      {
+        day: 4,
+        title: "Hoh Rain Forest & Ruby Beach Tidepools",
+        stay: "Kalaloch Lodge",
+        activities: [
+          "Early morning walk along the Hall of Mosses in the Hoh Rain Forest—one of the quietest, wettest temperate rainforests on Earth.",
+          "Afternoon check of the daily tide chart before exploring Ruby Beach's sea stacks, driftwood castles, and low-tide anemones and ochre sea stars.",
+          "Evening bonfire & camp stove dinner at Kalaloch Bluff."
+        ],
+        prompt: "Sketch one tidepool creature at Ruby Beach and explain how it survives both crashing waves at high tide and hot sun at low tide."
+      },
+      {
+        day: 5,
+        title: "Tree of Life & Return via Tacoma Glass / Ferry",
+        stay: "Seattle",
+        activities: [
+          "Morning walk to Kalaloch's famous 'Tree of Life'—a Sitka spruce suspended in mid-air by its exposed roots over an eroded bluff.",
+          "Scenic southern loop back toward Seattle with a stop at Billy Frank Jr. Nisqually National Wildlife Refuge boardwalks.",
+          "Farewell bowl of Seattle teriyaki or pho in the International District."
+        ],
+        prompt: "How has the 'Tree of Life' adapted to losing the soil beneath its trunk, and what does it teach us about coastal erosion?"
+      },
+      {
+        day: 6,
+        title: "Ballard Locks Salmon Ladder & Departure",
+        stay: "Homeward bound",
+        activities: [
+          "Morning visit to the Ballard (Hiram M. Chittenden) Locks—watch boats rise between saltwater and freshwater, and peer through the underground fish-ladder windows.",
+          "Quick airport or train departure with full nature sketchbooks."
+        ],
+        prompt: "Draw a quick diagram of how a canal lock lifts a boat from low sea level up to a higher freshwater lake."
+      }
+    ],
+    prep: {
+      younger: [
+        "A Pacific Northwest Tidepool Guide (waterproof fold-out pamphlet).",
+        "The Magic School Bus: Takes a Dive (coral & intertidal life concepts).",
+        "Download the daily NOAA tide table for Ruby Beach / Kalaloch before leaving Seattle."
+      ],
+      older: [
+        "The Hidden Life of Trees (Young Readers' Edition) by Peter Wohlleben.",
+        "Research Coast Salish canoe journeys and cedar-weaving traditions of the Olympic Peninsula.",
+        "Bring a waterproof phone pouch or field notebook for misty rainforest walks."
+      ],
+      packing: [
+        "Waterproof rain jackets and sturdy closed-toe shoes with grippy soles for wet tidepool rocks.",
+        "Warm fleece layers even in July/August—Pacific beaches are breezy and cool.",
+        "Binoculars, reusable grocery bags for market picnics, and spare dry socks in the car."
+      ]
+    }
+  },
+  {
+    id: "lisbon-sintra",
+    title: "Lisbon & Sintra: Tiles, Caravels & Fairy-Tale Palaces",
+    destination: "Portugal",
+    gygQuery: "Lisbon, Portugal",
+    region: "Europe",
+    duration: "6 Days",
+    daysCount: 6,
+    ages: "Ages 6–16",
+    bestSeason: "Mar–May · Sep–Nov",
+    themes: ["History & Classics", "Art & Craft", "Culinary & Markets"],
+    costLevel: 2,
+    costDisplay: "$$",
+    costRange: "$2,900–$4,400",
+    costNote: "Est. for a family of 4 (boutique apartments, commuter trains, tile workshop & pastries, excl. flights).",
+    difficultyLevel: 1,
+    difficultyLabel: "Easy",
+    difficultyShort: "Easy",
+    difficultyNote: "One of Western Europe's best-value capitals; easy 40-minute train to Sintra, though pack grippy shoes for Lisbon's cobblestone hills.",
+    image: "images/lisbon.jpg",
+    imageAlt: "Classic yellow Tram 28 passing beside blue-and-white azulejo tiles in historic Lisbon, Portugal",
+    summary: "Europe's sunniest, highest-value family classroom: hand-painted azulejo tile studios, Age of Sail maritime labs, yellow trams, and Sintra's mossy palaces.",
+    scores: {
+      fun: 4.5,
+      funNote: "Riding vintage yellow trams, scrambling Moorish castle ramparts, painting your own ceramic tiles, and warm pastel de nata tastings.",
+      education: 4.5,
+      educationNote: "Maritime navigation & cartography, Islamic-to-Baroque tile geometry, 1755 earthquake engineering, and Atlantic ecology.",
+      immersion: 4.5,
+      immersionNote: "Neighborhood bakeries, Time Out & Campo de Ourique markets, family-run tile workshops, and local commuter trains.",
+      wonder: 4.5,
+      wonderNote: "Sintra's pastel Pena Palace above misty pines, Alfama's terracotta rooftops, and towering cliffs at Europe's western edge."
+    },
+    curriculum: ["Age of Exploration & Maps", "Geometric Tile Art", "European Architecture", "Portuguese Pastry Craft", "Atlantic Geography"],
+    featuredStay: "Martinhal Chiado & AlmaLusa Baixa/Chiado",
+    featuredHighlight: "Azulejo tile-painting studio & Sintra Moorish castle walk",
+    hotels: [
+      {
+        name: "Martinhal Chiado Family Suites",
+        location: "Chiado, Lisbon",
+        cost: "$$",
+        image: "images/hotel-martinhal-lisbon.jpg",
+        imageAlt: "Bright yellow-tiled facade of Martinhal Chiado Family Suites in central Lisbon",
+        setup: "1- & 2-Bedroom Family Apartments with full kitchens",
+        why: "Designed specifically for traveling families—full kitchens for easy breakfasts, bunk rooms, and a complimentary supervised kids' club.",
+        perks: "Fora Preferred perks (daily breakfast credit, kids' welcome kit & baby/toddler gear on request)."
+      },
+      {
+        name: "AlmaLusa Baixa/Chiado",
+        location: "Praça do Município, Lisbon",
+        cost: "$$",
+        image: "images/hotel-almalusa-lisbon.jpg",
+        imageAlt: "Classic Pombaline townhouse facade of AlmaLusa Baixa/Chiado on a quiet Lisbon square",
+        setup: "Family Suites overlooking a quiet cobblestone square",
+        why: "An 18th-century Pombaline townhouse with warm Portuguese linen interiors, flat walking to the riverfront, and zero street noise.",
+        perks: "Fora advisor amenity where eligible, complimentary breakfast, walking distance to Cais do Sodré ferries."
+      },
+      {
+        name: "Tivoli Palácio de Seteais",
+        location: "Sintra Hills, Portugal",
+        cost: "$$$",
+        image: "images/hotel-seteais-sintra.jpg",
+        imageAlt: "Neoclassical palace facade and manicured gardens at Tivoli Palácio de Seteais in Sintra",
+        setup: "Connecting Palace Rooms (or splurge 1-night finale)",
+        why: "An 18th-century neoclassical palace with terraced lemon gardens and direct views of the Moorish Castle—ideal for a 1-night Sintra finale.",
+        perks: "Fora Preferred perks (breakfast for two, $100 resort credit, room upgrade on availability)."
+      }
+    ],
+    days: [
+      {
+        day: 1,
+        title: "Arrival, Baixa Grid & First Pastel de Nata",
+        stay: "Chiado or Baixa, Lisbon",
+        activities: [
+          "Settle into your Chiado apartment and pick up Navegante transit cards for trams, ferries, and Sintra trains.",
+          "Walk the flat, earthquake-engineered grid of Baixa down to Praça do Comércio along the Tagus River.",
+          "Guided or self-paced custard tart comparison: crisp laminated pastry, cinnamon dusting, and how 1755 rebuilders engineered seismic 'gaiola' timber cages."
+        ],
+        prompt: "Look closely at the street grid of Baixa—why did Marquis de Pombal replace winding medieval alleys with wide straight streets after 1755?"
+      },
+      {
+        day: 2,
+        title: "Azulejo Tile Museum & Hands-On Painting Studio",
+        stay: "Chiado or Baixa, Lisbon",
+        activities: [
+          "Morning at the National Azulejo Museum (in a 16th-century convent)—trace 500 years of tin-glazed ceramic storytelling.",
+          "Afternoon family tile-painting workshop with a local Lisbon ceramicist: paint your own geometric or maritime 15×15cm tile to fire and take home.",
+          "Sunset ride on the Santa Justa lift or Carmo terrace overlooking Alfama."
+        ],
+        prompt: "Sketch a repeating 4-tile geometric pattern in your journal—how do rotations and reflections create a larger star or flower?"
+      },
+      {
+        day: 3,
+        title: "Belém Maritime Lab, Caravels & Monument of Discoveries",
+        stay: "Chiado or Baixa, Lisbon",
+        activities: [
+          "Short tram 15E ride to Belém: inspect astrolabes, portolan charts, and caravel ship models at the Maritime Museum (Museu de Marinha).",
+          "Walk the giant inlaid world wind-rose compass map outside the Monument of the Discoveries and trace wind patterns across the Atlantic.",
+          "Picnic in the riverside gardens with warm tarts from Pastéis de Belém (founded 1837)."
+        ],
+        prompt: "Why did triangular lateen sails allow Portuguese caravels to sail against the wind when square-rigged ships could only sail downwind?"
+      },
+      {
+        day: 4,
+        title: "Sintra Train: Moorish Castle & Pena Palace",
+        stay: "Chiado/Baixa or Sintra",
+        activities: [
+          "Morning 40-minute commuter train from Rossio Station into misty Sintra.",
+          "Hike the stone battlements of the 8th-century Castelo dos Mouros for sweeping views to the Atlantic, then tour colorful Pena Palace.",
+          "Afternoon descent through mossy fern gardens and Sintra town for travesseiro puff pastries."
+        ],
+        prompt: "Compare the defensive stone walls of the Moorish Castle with the Romantic colors and domes of Pena Palace—what different jobs was each building designed to do?"
+      },
+      {
+        day: 5,
+        title: "Oceanário de Lisboa & Tagus Ferry Crossing",
+        stay: "Chiado or Baixa, Lisbon",
+        activities: [
+          "Morning at the Oceanário de Lisboa—one of Europe's finest aquariums, organized around one massive central open-ocean tank.",
+          "Afternoon 10-minute public ferry across the Tagus River to Cacilhas for grilled sardines and panoramic views back at Lisbon's seven hills.",
+          "Evening family dinner at Campo de Ourique neighborhood market."
+        ],
+        prompt: "Which Atlantic ocean habitat in the Oceanário surprised you most, and what threatens its balance today?"
+      },
+      {
+        day: 6,
+        title: "Alfama Morning Walk & Departure",
+        stay: "Homeward bound",
+        activities: [
+          "Morning wander through Alfama's quiet cobbled stairways, pausing at Miradouro de Santa Luzia's blue tile panels.",
+          "Final espresso and juice at a corner pastelaria before heading to LIS airport."
+        ],
+        prompt: "Write a 3-sentence postcard home describing Lisbon using only sounds, smells, and colors."
+      }
+    ],
+    prep: {
+      younger: [
+        "Practice spotting geometric symmetry in everyday kitchen or bathroom tiles.",
+        "This Is Lisbon (or a picture atlas of Portugal's Atlantic coastline).",
+        "Pack comfortable rubber-soled sneakers—Lisbon's limestone calçada sidewalks are polished and slippery!"
+      ],
+      older: [
+        "Research how the 1755 Lisbon earthquake sparked modern seismology and Enlightenment urban planning.",
+        "Learn 8–10 polite Portuguese phrases (Obrigado/a, Bom dia, Por favor, Uma água).",
+        "Pre-book timed Pena Palace tickets 2–3 weeks ahead to avoid hillside queues."
+      ],
+      packing: [
+        "Shoes with deep rubber tread for steep, polished limestone hills.",
+        "Light windbreaker for Sintra's cool mountain microclimate and Tagus ferries.",
+        "Small padded sleeve or bubble wrap in your carry-on for bringing home fired ceramic tiles."
       ]
     }
   }

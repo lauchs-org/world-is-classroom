@@ -96,7 +96,7 @@
     <div class="container">
       <div class="proof-strip" aria-label="Program highlights">
         <div class="proof-item">
-          <span class="proof-value tabular">8 Curated Routes</span>
+          <span class="proof-value tabular">11 Curated Routes</span>
           <span class="proof-label">Spanning 5 regions &amp; ages 5–17</span>
         </div>
         <div class="proof-item">
@@ -177,7 +177,7 @@
             <button type="button" class="btn-ghost" id="reset-filters-btn" hidden>Reset filters</button>
 
             <span class="results-count" id="results-count" role="status" aria-live="polite">
-              Showing 8 of 8 itineraries
+              Showing 11 of 11 itineraries
             </span>
           </div>
         </search>
@@ -454,14 +454,16 @@
           <textarea id="inq-notes" name="notes" placeholder="e.g., Studying Ancient Rome this fall; prefer slower mornings and connecting rooms."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="inline-size:100%;">Send Custom Trip Request</button>
-        <p class="hint" style="text-align:center;margin-top:-0.25rem;">Demo mode: requests display confirmation immediately without sending external emails.</p>
+        <button type="submit" class="btn btn-primary" id="inquiry-submit-btn" style="inline-size:100%;">Send Custom Trip Request</button>
+        <p class="error-msg form-submit-error" id="inquiry-submit-error" role="alert" hidden></p>
+        <p class="hint" style="text-align:center;margin-top:-0.25rem;">Sent directly to Joyce C.Y. Lau—no booking obligation.</p>
       </form>
 
       <div class="form-success" id="inquiry-success" hidden role="status" aria-live="polite">
         <span class="eyebrow">Request Received</span>
         <h2>Thank you—your brief is on my desk.</h2>
         <p id="inquiry-success-msg"></p>
+        <div class="inquiry-fallback-actions" id="inquiry-fallback-actions" hidden></div>
         <button type="button" class="btn btn-primary" id="inquiry-done-btn">Back to Itineraries</button>
       </div>
     </div>
