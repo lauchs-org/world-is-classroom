@@ -960,6 +960,8 @@
           submitBtn.disabled = true;
           submitBtn.textContent = "Sending Request…";
         }
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
         try {
           const payload = {
             _subject: `World Is Classroom Inquiry: ${chosenTrip ? chosenTrip.title : "Custom Family Trip"} (${name})`,
@@ -979,9 +981,14 @@
               "Content-Type": "application/json",
               Accept: "application/json"
             },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(payload),
+            signal: controller.signal
           });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          clearTimeout(timeoutId);
+          const result = await res.json().catch(() => ({}));
+          if (!res.ok || result.success === false || result.success === "false") {
+            throw new Error(result.message || `HTTP ${res.status}`);
+          }
           form.hidden = true;
           if (fallbackActions) {
             fallbackActions.hidden = true;
@@ -994,9 +1001,37 @@
               : `Thanks, ${name}! Your custom family travel brief (${budget}) has been sent to Joyce C.Y. Lau. Expect a personal reply at ${email} within 1–2 business days.`;
           }
         } catch (err) {
+          clearTimeout(timeoutId);
+          const advisorEmail = typeof ADVISOR_CONTACT !== "undefined" ? ADVISOR_CONTACT.email : "";
+          const subject = encodeURIComponent(`World Is Classroom Inquiry: ${chosenTrip ? chosenTrip.title : "Custom Family Trip"} (${name})`);
+          const body = encodeURIComponent(briefText);
+          const mailtoHref = advisorEmail ? `mailto:${advisorEmail}?subject=${subject}&body=${body}` : "";
+          const needsActivation = String(err?.message || "").toLowerCase().includes("activation");
+
           if (submitError) {
-            submitError.textContent = "We couldn't reach the submission service right now. Please try again or copy your brief to send to @world.is.classroom.";
+            submitError.innerHTML = needsActivation
+              ? `FormSubmit is waiting for one-time email activation at <strong>${escapeHtml(advisorEmail)}</strong>. Meanwhile, you can send your brief directly below:`
+              : `The form server took too long or couldn't connect. You can send your brief directly in one click below:`;
             submitError.hidden = false;
+          }
+          if (fallbackActions) {
+            fallbackActions.hidden = false;
+            fallbackActions.innerHTML = `
+              ${mailtoHref ? `<a class="btn btn-secondary btn-sm" href="${mailtoHref}">Open Email App</a>` : ""}
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-brief-inline-btn">Copy Trip Brief</button>
+            `;
+            document.getElementById("copy-brief-inline-btn")?.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(briefText);
+                showToast("Trip brief copied to clipboard.");
+              } catch (_) {
+                showToast("Brief ready—please copy your details.");
+              }
+            });
+            // Move fallback actions inside the form temporarily so they're visible below the error
+            if (submitError && fallbackActions.parentElement !== form) {
+              submitError.insertAdjacentElement("afterend", fallbackActions);
+            }
           }
         } finally {
           if (submitBtn) {
@@ -1098,6 +1133,8 @@
         if (btn) btn.disabled = true;
         msg.style.color = "var(--ink-muted)";
         msg.textContent = "Subscribing…";
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 12000);
         try {
           const res = await fetch(endpoint, {
             method: "POST",
@@ -1109,15 +1146,24 @@
               _subject: "World Is Classroom — Seasonal Dispatch Signup",
               email: subscriberEmail,
               source: "Footer Newsletter"
-            })
+            }),
+            signal: controller.signal
           });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          clearTimeout(timeoutId);
+          const result = await res.json().catch(() => ({}));
+          if (!res.ok || result.success === false || result.success === "false") {
+            throw new Error(result.message || `HTTP ${res.status}`);
+          }
           msg.style.color = "var(--score-edu)";
           msg.textContent = `Subscribed (${subscriberEmail})—welcome to the seasonal dispatch.`;
           input.value = "";
-        } catch (_) {
+        } catch (err) {
+          clearTimeout(timeoutId);
           msg.style.color = "#9A2C22";
-          msg.textContent = "Could not subscribe right now. Please try again shortly.";
+          const needsActivation = String(err?.message || "").toLowerCase().includes("activation");
+          msg.textContent = needsActivation
+            ? "Waiting on one-time FormSubmit activation at cheukyan.lau@fora.travel—please check inbox and retry."
+            : "Subscription timed out or couldn't connect. Please try again shortly.";
         } finally {
           if (btn) btn.disabled = false;
         }
