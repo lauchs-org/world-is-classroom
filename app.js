@@ -961,7 +961,10 @@
           submitBtn.textContent = "Sending Request…";
         }
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 12000);
+        const slowHintId = setTimeout(() => {
+          if (submitBtn && submitBtn.disabled) submitBtn.textContent = "Still Sending…";
+        }, 6000);
+        const timeoutId = setTimeout(() => controller.abort(), 45000);
         try {
           const payload = {
             _subject: `World Is Classroom Inquiry: ${chosenTrip ? chosenTrip.title : "Custom Family Trip"} (${name})`,
@@ -984,6 +987,7 @@
             body: JSON.stringify(payload),
             signal: controller.signal
           });
+          clearTimeout(slowHintId);
           clearTimeout(timeoutId);
           const result = await res.json().catch(() => ({}));
           if (!res.ok || result.success === false || result.success === "false") {
@@ -1001,6 +1005,7 @@
               : `Thanks, ${name}! Your custom family travel brief (${budget}) has been sent to Joyce C.Y. Lau. Expect a personal reply at ${email} within 1–2 business days.`;
           }
         } catch (err) {
+          clearTimeout(slowHintId);
           clearTimeout(timeoutId);
           const advisorEmail = typeof ADVISOR_CONTACT !== "undefined" ? ADVISOR_CONTACT.email : "";
           const subject = encodeURIComponent(`World Is Classroom Inquiry: ${chosenTrip ? chosenTrip.title : "Custom Family Trip"} (${name})`);
@@ -1011,7 +1016,7 @@
           if (submitError) {
             submitError.innerHTML = needsActivation
               ? `FormSubmit is waiting for one-time email activation at <strong>${escapeHtml(advisorEmail)}</strong>. Meanwhile, you can send your brief directly below:`
-              : `The form server took too long or couldn't connect. You can send your brief directly in one click below:`;
+              : `The form server is taking longer than expected. Your request may still be delivering, or you can send it directly in one click below:`;
             submitError.hidden = false;
           }
           if (fallbackActions) {
@@ -1134,7 +1139,10 @@
         msg.style.color = "var(--ink-muted)";
         msg.textContent = "Subscribing…";
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 12000);
+        const slowHintId = setTimeout(() => {
+          if (btn && btn.disabled) msg.textContent = "Still subscribing—almost there…";
+        }, 6000);
+        const timeoutId = setTimeout(() => controller.abort(), 45000);
         try {
           const res = await fetch(endpoint, {
             method: "POST",
@@ -1149,6 +1157,7 @@
             }),
             signal: controller.signal
           });
+          clearTimeout(slowHintId);
           clearTimeout(timeoutId);
           const result = await res.json().catch(() => ({}));
           if (!res.ok || result.success === false || result.success === "false") {
@@ -1158,12 +1167,13 @@
           msg.textContent = `Subscribed (${subscriberEmail})—welcome to the seasonal dispatch.`;
           input.value = "";
         } catch (err) {
+          clearTimeout(slowHintId);
           clearTimeout(timeoutId);
           msg.style.color = "#9A2C22";
           const needsActivation = String(err?.message || "").toLowerCase().includes("activation");
           msg.textContent = needsActivation
             ? "Waiting on one-time FormSubmit activation at cheukyan.lau@fora.travel—please check inbox and retry."
-            : "Subscription timed out or couldn't connect. Please try again shortly.";
+            : "The server took longer than expected—your signup may still go through, or try again shortly.";
         } finally {
           if (btn) btn.disabled = false;
         }
