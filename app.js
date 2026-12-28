@@ -847,8 +847,14 @@
       openInquiryDialog(it.id, it.costDisplay);
     });
 
-    if (scroller) scroller.scrollTop = 0;
     dialog.showModal();
+    if (scroller) {
+      scroller.scrollTop = 0;
+      requestAnimationFrame(() => {
+        scroller.scrollTop = 0;
+      });
+    }
+    document.getElementById("close-itinerary-btn")?.focus({ preventScroll: true });
   }
 
   // ==========================================================================
