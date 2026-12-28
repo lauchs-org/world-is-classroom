@@ -9,7 +9,7 @@
 // Set Joyce's email (uses FormSubmit.co automatically) or custom Formspree/webhook URLs:
 const ADVISOR_CONTACT = {
   advisorName: "Joyce C.Y. Lau",
-  email: "",
+  email: "cheukyan.lau@fora.travel",
   inquiryEndpoint: "",
   newsletterEndpoint: ""
 };
